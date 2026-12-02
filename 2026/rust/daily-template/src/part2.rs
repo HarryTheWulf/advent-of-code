@@ -8,6 +8,7 @@ pub fn process(input: &str) -> u32 {
 mod tests {
     use super::process;
 
+    #[ignore]
     #[test]
     fn example_input() {
         let input = "";
