@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 pub fn process(input: &str) -> u32 {
-    let _input = input.replace("\r\n", "\n");
+    let input = input.replace("\r\n", "\n");
 
     let ids = input
         .lines()
