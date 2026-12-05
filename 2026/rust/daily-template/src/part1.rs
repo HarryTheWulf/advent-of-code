@@ -1,5 +1,5 @@
 pub fn process(input: &str) -> u32 {
-    let _input = input.replace("\r\n", "\n");
+    let input = input.replace("\r\n", "\n").trim().to_string();
 
     0
 }
