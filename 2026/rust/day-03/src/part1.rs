@@ -1,25 +1,30 @@
 #[derive(Debug)]
 struct Grid {
-    rows: Vec<String>,
+    rows: Vec<Vec<u8>>,
 }
 impl Grid {
     fn new(input: &str) -> Self {
         Grid {
-            rows: input.lines().map(|s| s.to_string()).collect()
+            rows: input.lines().map(|s| s.as_bytes().to_vec()).collect(),
         }
     }
 
-    fn cell(&self, x: usize, y: usize) -> Option<char> {
-        self.rows.get(x)?.chars().nth(y)
+    fn cell(&self, x: usize, y: usize) -> Option<&u8> {
+        self.rows.get(x)?.get(y)
     }
 
     fn count_squares(&self) -> u32 {
         let rows = self.rows.len();
-        let cols = self.rows.first().unwrap_or(&String::new()).len();
+        let cols = self.rows.first().unwrap_or(&Vec::new()).len();
 
         let mut sum = 0;
         for x in 0..rows {
             for y in 0..cols {
+                let cell = self.cell(x, y);
+                if cell != Some(&b'#') {
+                    continue;
+                }
+
                 for offset in 1..rows {
                     let corners = [
                         self.cell(x, y),
@@ -28,7 +33,7 @@ impl Grid {
                         self.cell(x + offset, y + offset),
                     ];
 
-                    if corners.iter().all(|c| c == &Some('#')) {
+                    if corners.iter().all(|c| c == &Some(&b'#')) {
                         sum += 1;
                     }
                 }
